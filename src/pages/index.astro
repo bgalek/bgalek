@@ -296,27 +296,45 @@ const heroCredentials = [
 	description="Konsultacje inżynierskie i szkolenia z bezpieczeństwa dla firm. Systemy rozproszone, architektura oprogramowania, platform engineering i bezpieczeństwo aplikacji."
 >
 	<header class="sticky top-0 z-40 bg-canvas/90 backdrop-blur-md">
-		<div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-6 py-4">
+		<div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 sm:px-6 sm:py-4">
 			<a
 				href="#top"
-				class="inline-flex min-h-9 items-center text-base font-semibold tracking-tight text-ink transition-colors hover:text-accent"
+				class="header-brand relative inline-flex min-h-9 items-center pe-9 text-base font-semibold tracking-tight text-ink transition-colors hover:text-accent"
 			>
-				Bartosz Gałek
+				<span
+					aria-hidden="true"
+					class="header-avatar pointer-events-none absolute start-0 size-7 overflow-hidden rounded-full ring-1 ring-rule shadow-xs"
+				>
+					<Picture
+						src={portrait}
+						alt=""
+						widths={[64, 128]}
+						sizes="28px"
+						formats={['avif', 'webp']}
+						loading="eager"
+						decoding="async"
+						class="size-full object-cover object-center"
+					/>
+				</span>
+				<span class="header-brand-name">Bartosz Gałek</span>
 			</a>
 
-			<nav aria-label="Nawigacja główna" class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-ink-muted">
-				<a href="#konsultacje" class:list={['inline-flex min-h-9 items-center', textLinkClasses]}>
+			<nav
+				aria-label="Nawigacja główna"
+				class="flex w-full items-center justify-between gap-x-2 text-[11px] text-ink-muted min-[400px]:text-xs sm:justify-start sm:gap-x-5 sm:text-sm md:w-auto md:gap-x-6"
+			>
+				<a href="#konsultacje" class:list={['inline-flex min-h-9 items-center whitespace-nowrap', textLinkClasses]}>
 					Konsultacje
 				</a>
-				<a href="#wystapienia" class:list={['inline-flex min-h-9 items-center', textLinkClasses]}>
+				<a href="#wystapienia" class:list={['inline-flex min-h-9 items-center whitespace-nowrap', textLinkClasses]}>
 					Wystąpienia
 				</a>
-				<a href="#doswiadczenie" class:list={['inline-flex min-h-9 items-center', textLinkClasses]}>
+				<a href="#doswiadczenie" class:list={['inline-flex min-h-9 items-center whitespace-nowrap', textLinkClasses]}>
 					Doświadczenie
 				</a>
 				<a
 					href={bookingUrl}
-					class="inline-flex min-h-9 items-center rounded-lg bg-accent px-4 py-1.5 font-semibold text-accent-ink transition-colors hover:bg-accent-hover"
+					class="inline-flex min-h-8 items-center whitespace-nowrap rounded-lg bg-accent px-2.5 py-1 font-semibold text-accent-ink transition-colors hover:bg-accent-hover sm:min-h-9 sm:px-4 sm:py-1.5"
 				>
 					Umów spotkanie
 				</a>
@@ -325,8 +343,9 @@ const heroCredentials = [
 	</header>
 
 	<main>
-		<section id="top" class="mx-auto max-w-5xl px-6 pt-14 pb-16 sm:pt-20 sm:pb-24">
-			<div class="grid items-center gap-12 lg:grid-cols-[1.32fr_0.68fr] lg:gap-16">
+		<section id="top" class="hero-stage">
+			<div class="mx-auto max-w-5xl px-6 pt-6 pb-16 sm:pt-10 md:pt-20 sm:pb-24">
+			<div class="grid items-center gap-8 sm:gap-12 lg:grid-cols-[1.32fr_0.68fr] lg:gap-16">
 				<div>
 					<h1
 						id="main-content"
@@ -351,7 +370,10 @@ const heroCredentials = [
 
 				</div>
 
-				<div class="mx-auto w-full max-w-[320px] lg:max-w-none lg:justify-self-end">
+				<div
+					data-hero-portrait
+					class="hero-portrait hidden lg:block lg:justify-self-end"
+				>
 					<Picture
 						src={portrait}
 						alt="Bartosz Gałek w okularach i wzorzystej bluzie"
@@ -388,6 +410,7 @@ const heroCredentials = [
 					</div>
 				))}
 			</dl>
+			</div>
 		</section>
 
 		<section id="konsultacje" class="bg-surface-subtle py-16 sm:py-24">
@@ -616,6 +639,22 @@ const heroCredentials = [
 			const years = Math.max(0, end.year - start.year - (end.month < start.month || (end.month === start.month && end.day < start.day) ? 1 : 0));
 			element.textContent = `${formatYears(years)}${element.dataset.tenureSuffix ?? ''}`;
 		});
+
+		const heroPortrait = document.querySelector<HTMLElement>('[data-hero-portrait]');
+		const headerBrand = document.querySelector<HTMLElement>('.header-brand');
+		const supportsScrollDriven = CSS.supports('(animation-timeline: scroll()) and (animation-range: 0% 100%)');
+		const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+		if (heroPortrait && headerBrand && (!supportsScrollDriven || prefersReducedMotion)) {
+			const observer = new IntersectionObserver(
+				([entry]) => {
+					const passed = !entry.isIntersecting && entry.boundingClientRect.top < 72;
+					headerBrand.classList.toggle('is-avatar-visible', passed);
+				},
+				{ rootMargin: '-72px 0px 0px 0px', threshold: 0.15 },
+			);
+			observer.observe(heroPortrait);
+		}
 	</script>
 
 	<footer>

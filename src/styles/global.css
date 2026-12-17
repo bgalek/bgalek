@@ -11,6 +11,9 @@
 	--accent-hover-light: #0b3945;
 	--accent-ink-light: #ffffff;
 	--accent-soft-light: #e6f2f5;
+	--hero-wash-a-light: rgb(15 76 92 / 0.085);
+	--hero-wash-b-light: rgb(92 194 214 / 0.09);
+	--hero-wash-c-light: rgb(226 232 240 / 0.38);
 
 	--band-bg-light: #0f172a;
 	--band-surface-light: #162235;
@@ -31,6 +34,9 @@
 	--accent-hover-dark: #7ed1e1;
 	--accent-ink-dark: #081217;
 	--accent-soft-dark: #132830;
+	--hero-wash-a-dark: rgb(92 194 214 / 0.12);
+	--hero-wash-b-dark: rgb(15 76 92 / 0.24);
+	--hero-wash-c-dark: rgb(30 41 59 / 0.28);
 
 	--band-bg-dark: #111824;
 	--band-surface-dark: #182233;
@@ -51,6 +57,12 @@
 	--accent-hover: var(--accent-hover-light);
 	--accent-ink: var(--accent-ink-light);
 	--accent-soft: var(--accent-soft-light);
+	--hero-wash-a: var(--hero-wash-a-light);
+	--hero-wash-b: var(--hero-wash-b-light);
+	--hero-wash-c: var(--hero-wash-c-light);
+	--hero-grain-opacity: 0.035;
+	--hero-grain-blend: multiply;
+	--in-oklab: ;
 
 	--band-bg: var(--band-bg-light);
 	--band-surface: var(--band-surface-light);
@@ -72,6 +84,11 @@
 		--accent-hover: var(--accent-hover-dark);
 		--accent-ink: var(--accent-ink-dark);
 		--accent-soft: var(--accent-soft-dark);
+		--hero-wash-a: var(--hero-wash-a-dark);
+		--hero-wash-b: var(--hero-wash-b-dark);
+		--hero-wash-c: var(--hero-wash-c-dark);
+		--hero-grain-opacity: 0.05;
+		--hero-grain-blend: soft-light;
 
 		--band-bg: var(--band-bg-dark);
 		--band-surface: var(--band-surface-dark);
@@ -94,6 +111,9 @@
 		--accent-hover: light-dark(var(--accent-hover-light), var(--accent-hover-dark));
 		--accent-ink: light-dark(var(--accent-ink-light), var(--accent-ink-dark));
 		--accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+		--hero-wash-a: light-dark(var(--hero-wash-a-light), var(--hero-wash-a-dark));
+		--hero-wash-b: light-dark(var(--hero-wash-b-light), var(--hero-wash-b-dark));
+		--hero-wash-c: light-dark(var(--hero-wash-c-light), var(--hero-wash-c-dark));
 
 		--band-bg: light-dark(var(--band-bg-light), var(--band-bg-dark));
 		--band-surface: light-dark(var(--band-surface-light), var(--band-surface-dark));
@@ -107,6 +127,12 @@
 
 	color-scheme: light dark;
 	accent-color: var(--accent);
+}
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+	:root {
+		--in-oklab: in oklab;
+	}
 }
 
 @theme inline {
@@ -181,5 +207,157 @@
 		:where(a:any-link, button, summary, [tabindex]):focus-visible {
 			outline: 2px solid Highlight;
 		}
+	}
+}
+
+.header-avatar {
+	opacity: 1;
+	transform: translateY(0) scale(1);
+}
+
+.header-brand-name {
+	display: inline-block;
+	transform: translateX(2.375rem);
+}
+
+@media (min-width: 64rem) {
+	.header-avatar {
+		opacity: 0;
+		transform: translateY(0.625rem) scale(0.55);
+		transition:
+			opacity 280ms cubic-bezier(0.22, 1, 0.36, 1),
+			transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.header-brand-name {
+		transform: translateX(0);
+		transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.header-brand.is-avatar-visible .header-avatar {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+
+	.header-brand.is-avatar-visible .header-brand-name {
+		transform: translateX(2.375rem);
+	}
+
+	@supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+		html {
+			timeline-scope: --hero-portrait;
+		}
+
+		@keyframes header-avatar-in {
+			from {
+				opacity: 0;
+				transform: translateY(0.625rem) scale(0.55);
+			}
+			to {
+				opacity: 1;
+				transform: translateY(0) scale(1);
+			}
+		}
+
+		@keyframes header-brand-shift {
+			from {
+				transform: translateX(0);
+			}
+			to {
+				transform: translateX(2.375rem);
+			}
+		}
+
+		@keyframes hero-portrait-out {
+			from {
+				opacity: 1;
+				transform: scale(1);
+			}
+			to {
+				opacity: 0.25;
+				transform: scale(0.92);
+			}
+		}
+
+		.hero-portrait {
+			view-timeline-name: --hero-portrait;
+			view-timeline-axis: block;
+			animation-name: hero-portrait-out;
+			animation-timing-function: linear;
+			animation-fill-mode: both;
+			animation-timeline: --hero-portrait;
+			animation-range: exit 25% exit 90%;
+		}
+
+		.header-avatar {
+			transition: none;
+			animation-name: header-avatar-in;
+			animation-timing-function: linear;
+			animation-fill-mode: both;
+			animation-timeline: --hero-portrait;
+			animation-range: exit 25% exit 85%;
+		}
+
+		.header-brand-name {
+			transition: none;
+			animation-name: header-brand-shift;
+			animation-timing-function: linear;
+			animation-fill-mode: both;
+			animation-timeline: --hero-portrait;
+			animation-range: exit 25% exit 85%;
+		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.header-avatar,
+	.header-brand-name,
+	.hero-portrait {
+		animation: none !important;
+		transition: none !important;
+	}
+
+	.hero-portrait {
+		opacity: 1 !important;
+		transform: none !important;
+	}
+}
+
+.hero-stage {
+	position: relative;
+	isolation: isolate;
+	overflow-x: clip;
+}
+
+.hero-stage::before,
+.hero-stage::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	z-index: -1;
+	-webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 68%, transparent 100%);
+	mask-image: linear-gradient(to bottom, #000 0%, #000 68%, transparent 100%);
+}
+
+.hero-stage::before {
+	background-image:
+		radial-gradient(ellipse 68% 62% at 78% 10% var(--in-oklab), var(--hero-wash-a) 0%, transparent 72%),
+		radial-gradient(ellipse 85% 58% at 48% -8% var(--in-oklab), var(--hero-wash-b) 0%, transparent 70%),
+		radial-gradient(ellipse 56% 54% at 14% 26% var(--in-oklab), var(--hero-wash-c) 0%, transparent 74%);
+}
+
+.hero-stage::after {
+	opacity: var(--hero-grain-opacity);
+	mix-blend-mode: var(--hero-grain-blend);
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+	background-repeat: repeat;
+	background-size: 220px 220px;
+}
+
+@media (forced-colors: active) {
+	.hero-stage::before,
+	.hero-stage::after {
+		display: none;
 	}
 }
