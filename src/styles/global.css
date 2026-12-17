@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+:root {
+	--canvas-light: #fafafa;
+	--surface-light: #ffffff;
+	--surface-subtle-light: #f2f4f7;
+	--ink-light: #0f172a;
+	--ink-muted-light: #475569;
+	--rule-light: #e2e8f0;
+	--accent-light: #0f4c5c;
+	--accent-hover-light: #0b3945;
+	--accent-ink-light: #ffffff;
+	--accent-soft-light: #e6f2f5;
+
+	--band-bg-light: #0f172a;
+	--band-surface-light: #162235;
+	--band-ink-light: #f8fafc;
+	--band-ink-muted-light: #94a3b8;
+	--band-rule-light: #243247;
+	--band-accent-light: #5cc2d6;
+	--band-accent-hover-light: #7ed1e1;
+	--band-accent-ink-light: #081217;
+
+	--canvas-dark: #0b0f14;
+	--surface-dark: #111720;
+	--surface-subtle-dark: #151d28;
+	--ink-dark: #f1f5f9;
+	--ink-muted-dark: #94a3b8;
+	--rule-dark: #1f2937;
+	--accent-dark: #5cc2d6;
+	--accent-hover-dark: #7ed1e1;
+	--accent-ink-dark: #081217;
+	--accent-soft-dark: #132830;
+
+	--band-bg-dark: #111824;
+	--band-surface-dark: #182233;
+	--band-ink-dark: #f1f5f9;
+	--band-ink-muted-dark: #94a3b8;
+	--band-rule-dark: #253347;
+	--band-accent-dark: #5cc2d6;
+	--band-accent-hover-dark: #7ed1e1;
+	--band-accent-ink-dark: #081217;
+
+	--canvas: var(--canvas-light);
+	--surface: var(--surface-light);
+	--surface-subtle: var(--surface-subtle-light);
+	--ink: var(--ink-light);
+	--ink-muted: var(--ink-muted-light);
+	--rule: var(--rule-light);
+	--accent: var(--accent-light);
+	--accent-hover: var(--accent-hover-light);
+	--accent-ink: var(--accent-ink-light);
+	--accent-soft: var(--accent-soft-light);
+
+	--band-bg: var(--band-bg-light);
+	--band-surface: var(--band-surface-light);
+	--band-ink: var(--band-ink-light);
+	--band-ink-muted: var(--band-ink-muted-light);
+	--band-rule: var(--band-rule-light);
+	--band-accent: var(--band-accent-light);
+	--band-accent-hover: var(--band-accent-hover-light);
+	--band-accent-ink: var(--band-accent-ink-light);
+
+	@media (prefers-color-scheme: dark) {
+		--canvas: var(--canvas-dark);
+		--surface: var(--surface-dark);
+		--surface-subtle: var(--surface-subtle-dark);
+		--ink: var(--ink-dark);
+		--ink-muted: var(--ink-muted-dark);
+		--rule: var(--rule-dark);
+		--accent: var(--accent-dark);
+		--accent-hover: var(--accent-hover-dark);
+		--accent-ink: var(--accent-ink-dark);
+		--accent-soft: var(--accent-soft-dark);
+
+		--band-bg: var(--band-bg-dark);
+		--band-surface: var(--band-surface-dark);
+		--band-ink: var(--band-ink-dark);
+		--band-ink-muted: var(--band-ink-muted-dark);
+		--band-rule: var(--band-rule-dark);
+		--band-accent: var(--band-accent-dark);
+		--band-accent-hover: var(--band-accent-hover-dark);
+		--band-accent-ink: var(--band-accent-ink-dark);
+	}
+
+	@supports (color: light-dark(white, black)) {
+		--canvas: light-dark(var(--canvas-light), var(--canvas-dark));
+		--surface: light-dark(var(--surface-light), var(--surface-dark));
+		--surface-subtle: light-dark(var(--surface-subtle-light), var(--surface-subtle-dark));
+		--ink: light-dark(var(--ink-light), var(--ink-dark));
+		--ink-muted: light-dark(var(--ink-muted-light), var(--ink-muted-dark));
+		--rule: light-dark(var(--rule-light), var(--rule-dark));
+		--accent: light-dark(var(--accent-light), var(--accent-dark));
+		--accent-hover: light-dark(var(--accent-hover-light), var(--accent-hover-dark));
+		--accent-ink: light-dark(var(--accent-ink-light), var(--accent-ink-dark));
+		--accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+
+		--band-bg: light-dark(var(--band-bg-light), var(--band-bg-dark));
+		--band-surface: light-dark(var(--band-surface-light), var(--band-surface-dark));
+		--band-ink: light-dark(var(--band-ink-light), var(--band-ink-dark));
+		--band-ink-muted: light-dark(var(--band-ink-muted-light), var(--band-ink-muted-dark));
+		--band-rule: light-dark(var(--band-rule-light), var(--band-rule-dark));
+		--band-accent: light-dark(var(--band-accent-light), var(--band-accent-dark));
+		--band-accent-hover: light-dark(var(--band-accent-hover-light), var(--band-accent-hover-dark));
+		--band-accent-ink: light-dark(var(--band-accent-ink-light), var(--band-accent-ink-dark));
+	}
+
+	color-scheme: light dark;
+	accent-color: var(--accent);
+}
+
+@theme inline {
+	--font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+	--color-canvas: var(--canvas);
+	--color-surface: var(--surface);
+	--color-surface-subtle: var(--surface-subtle);
+	--color-ink: var(--ink);
+	--color-ink-muted: var(--ink-muted);
+	--color-rule: var(--rule);
+	--color-accent: var(--accent);
+	--color-accent-hover: var(--accent-hover);
+	--color-accent-ink: var(--accent-ink);
+	--color-accent-soft: var(--accent-soft);
+
+	--color-band-bg: var(--band-bg);
+	--color-band-surface: var(--band-surface);
+	--color-band-ink: var(--band-ink);
+	--color-band-ink-muted: var(--band-ink-muted);
+	--color-band-rule: var(--band-rule);
+	--color-band-accent: var(--band-accent);
+	--color-band-accent-hover: var(--band-accent-hover);
+	--color-band-accent-ink: var(--band-accent-ink);
+}
+
+@layer base {
+	html {
+		scroll-behavior: smooth;
+		color-scheme: light dark;
+		scroll-padding-top: 5rem;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		html {
+			scroll-behavior: auto;
+		}
+	}
+
+	body {
+		font-family: var(--font-sans);
+		background-color: var(--canvas);
+		color: var(--ink);
+		line-height: 1.65;
+		-webkit-font-smoothing: antialiased;
+		text-rendering: optimizeLegibility;
+	}
+
+	h1,
+	h2,
+	h3 {
+		text-wrap: balance;
+	}
+
+	p,
+	dd,
+	li {
+		text-wrap: pretty;
+	}
+
+	:where(a:any-link, button, summary, [tabindex]):focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 3px;
+		border-radius: 4px;
+	}
+
+	.dark-band :where(a:any-link, button, summary, [tabindex]):focus-visible {
+		outline-color: var(--band-accent);
+	}
+
+	@media (forced-colors: active) {
+		:where(a:any-link, button, summary, [tabindex]):focus-visible {
+			outline: 2px solid Highlight;
+		}
+	}
+}

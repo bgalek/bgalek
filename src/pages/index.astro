@@ -1,0 +1,634 @@
+---
+import { Picture } from 'astro:assets';
+import portrait from '../assets/bartosz.webp';
+import Layout from '../layouts/Layout.astro';
+
+const bookingUrl = 'mailto:hello@galek.com.pl';
+const textLinkClasses =
+	'underline decoration-rule underline-offset-2 transition-colors hover:text-accent hover:decoration-accent focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
+
+const technologies = [
+	{
+		name: 'Backend & Frontend',
+		detail: 'Od ponad 15 lat pracuję z Javą i ekosystemem JVM. W świecie JavaScriptu i TypeScriptu fascynuje mnie developer experience, dlatego chętnie tworzę aplikacje i narzędzia, które ułatwiają pracę zespołom.',
+	},
+	{
+		name: 'Rekrutacje',
+		detail: 'Od lat prowadzę rekrutacje w firmach, w których pracuję. Mogę pomóc ocenić Twój proces rekrutacji albo bezpośrednio zaangażować się w szukanie talentów.',
+	},
+	{
+		name: 'Bezpieczeństwo Technologii webowej',
+		detail: 'Interesują mnie standardy platformy webowej i to, jak aplikacje działają w przeglądarkach oraz WebView. Mogę też pomóc w audycie bezpieczeństwa aplikacji webowej i przełożyć jego wyniki na konkretne działania.',
+	},
+];
+
+const callTopics = [
+	{
+		title: 'Bezpieczeństwo w firmie',
+		prompt:
+			'Jak zadbać o konta, urządzenia i dane firmowe, rozpoznawać phishing i bezpiecznie korzystać z AI? Możemy przejść przez to na konkretnych przykładach, także w formie szkolenia.',
+	},
+	{
+		title: 'Wiele repozytoriów i narzędzia deweloperskie',
+		prompt:
+			'CI trwa za długo, repozytoriów przybywa, a codzienna praca ma za dużo ręcznych kroków? Porozmawiajmy o narzędziach, n8n, agentach AI i GitHub Actions.',
+	},
+	{
+		title: 'Wdrażanie microfrontendów',
+		prompt:
+			'Czy skala Twojego produktu to już moment na microfrontendy? Porozmawiajmy o tym, kiedy taki podział ma sens i jak go wprowadzić.',
+	},
+	{
+		title: 'WordPress, Drupal i inne CMS',
+		prompt:
+			'Jak zastąpić małą stronę na WordPressie bezpieczniejszym rozwiązaniem, które nie wymaga ciągłego utrzymywania systemu?',
+	},
+	{
+		title: 'Dług techniczny i rozwiązania in-house',
+		prompt:
+			'Jak ograniczyć dług techniczny i nie mnożyć rozwiązań in-house? Porozmawiajmy o tym, jak centralizacja i otwarte standardy mogą zmniejszyć obciążenie poznawcze zespołów.',
+	},
+	{
+		title: 'Bezpieczeństwo aplikacji',
+		prompt:
+			'Przejrzyjmy architekturę, model zagrożeń, kod albo plan migracji i ustalmy, które problemy naprawdę warto naprawić najpierw.',
+	},
+	{
+		title: 'Technology Radar',
+		prompt:
+			'Jak stworzyć radar technologii, który pomaga zespołom podejmować decyzje, zamiast być tylko listą narzędzi?',
+	},
+	{
+		title: 'Open source',
+		prompt:
+			'Porozmawiajmy o publikowaniu kodu, licencjach, utrzymaniu projektu i współpracy ze społecznością.',
+	},
+];
+
+const achievements = [
+	{
+		label: 'Netflix',
+		meta: '1 rok',
+		tenureStart: '2025-12-01',
+		tenureEnd: 'today',
+		text: 'Pracuję przy rozproszonej refaktoryzacji, optymalizacji kosztów użycia AI oraz analizie repozytoriów (np. pod kątem agentic readiness).',
+	},
+	{
+		label: 'Allegro',
+		meta: '12 lat, Principal Engineer',
+		tenureStart: '2013-05-01',
+		tenureEnd: '2025-12-01',
+		tenureSuffix: ', Principal Engineer',
+		text: 'Pracowałem nad różnymi częściami platformy Allegro: serwowaniem microfrontendów, developer experience i automatyzacją pracy z ponad 13 tys. repozytoriów na GitHubie. Rozwijałem też starter Spring Boot używany przez ponad 2 tys. mikroserwisów, opiekowałem się organizacją open source i porządkowałem architekturę.',
+	},
+	{
+		label: 'Open source',
+		meta: 'od maleńkości',
+		text: [
+			'Opiekuję się ',
+			{ label: 'allegro/axion-release-plugin', href: 'https://github.com/allegro/axion-release-plugin' },
+			', współtworzę ',
+			{ label: 'secure-code-game', href: 'https://securitylab.github.com/secure-code-game' },
+			' GitHub Security Lab i jestem autorem kilku bibliotek JVM oraz webowych.',
+		],
+	},
+	{
+		label: 'Społeczność',
+		text: [
+			'Współorganizuję ',
+			{ label: 'DC4822', href: 'https://dc4822.org' },
+			' (DEFCON Warsaw) i prowadzę Physical Security Village na CONFidence i OhMyHack. Współtworzyłem też Allegro Tech Blog, Allegro Tech Podcast i ananasy.it.',
+		],
+	},
+];
+
+const selectedWork = [
+	{
+		year: '2026',
+		title: 'AI Assisted Software Engineering',
+		venue: 'AGH Tech Week 2026',
+		href: 'https://indico.informatyka.agh.edu.pl/event/45/timetable/#20260610.detailed',
+		note: 'Prowadziłem blok o wykorzystaniu narzędzi AI w codziennej pracy inżyniera oprogramowania.',
+	},
+	{
+		year: '2026',
+		title: 'When strings disagree (watch out for those gotchas!)',
+		venue: 'Netflix Cloud and Data Platform Meetup',
+		href: 'https://cloudanddataplatformmeetup.splashthat.com',
+		note: 'Pokazuję pułapki pracy ze stringami: normalizację, UTF-8, Unicode i białe znaki - oraz dorzucam kilka zabawnych historii.',
+	},
+	{
+		year: '2025',
+		title: 'Open Source Friday: Secure Code Game – Season 3',
+		venue: 'GitHub / YouTube',
+		href: 'https://www.youtube.com/watch?v=yctwWsjqU1M',
+		note: 'Z GitHub Security Lab o tym, jak uczyć bezpiecznego tworzenia aplikacji LLM przez praktyczne zadania.',
+	},
+	{
+		year: '2025',
+		title: 'How Allegro keeps 13k GitHub repositories in check',
+		venue: 'Devoxx Poland',
+		href: 'https://m.devoxx.com/events/devoxxpl25/speaker/7516/bartosz-ga-ek',
+		note: 'O automatyzacji i narzędziach, które pomagają utrzymać w ryzach tysiące repozytoriów.',
+	},
+	{
+		year: '2025',
+		title: 'Prompt injection: do you know how to exploit a LLM?',
+		venue: 'Devoxx Poland',
+		href: 'https://m.devoxx.com/events/devoxxpl25/talks/9186/prompt-injection-do-you-know-how-to-exploit-a-llm',
+		note: 'Pokazuję prompt injection w praktyce i sprawdzam, gdzie kończy się zaufanie do systemu AI.',
+	},
+	{
+		year: '2025',
+		title: 'Architektura microfrontendów i mikroserwisy Allegro, część 1',
+		venue: 'Better Software Design #95',
+		href: 'https://www.youtube.com/watch?v=MnSSO2An4Ps',
+		note: 'Rozmawiamy o tym, jak Allegro podzieliło frontend i co ten podział zmienił w codziennej pracy.',
+	},
+	{
+		year: '2025',
+		title: 'Architektura microfrontendów i mikroserwisy Allegro, część 2',
+		venue: 'Better Software Design #97',
+		href: 'https://www.youtube.com/watch?v=aIpU20JICeo',
+		note: 'W drugiej części schodzimy do technicznych szczegółów platformy microfrontendowej.',
+	},
+	{
+		year: '2025',
+		title: 'Open Source - dlaczego warto?',
+		venue: 'Świąteczny Kalendarz Kariery Programisty',
+		href: 'https://www.youtube.com/watch?v=lFm-vF1YsqI',
+		note: 'O tym, dlaczego warto angażować się w projekty open source.',
+	},
+	{
+		year: '2025',
+		title: 'How Allegro keeps 13k GitHub repositories in check',
+		venue: 'Poznań JUGtoberfest',
+		href: 'https://www.poznan.pl/mim/wortals/wortal,704/events/inne,c,558/2025-10-08/jugtoberfest-2025-threads-github-rock-n-roll,176112.html',
+		note: 'Utrzymanie tysięcy repozytoriów, automatyzacja migracji i wpływ narzędzi na pracę programistów.',
+	},
+	{
+		year: '2025',
+		title: 'Allegro Tech Radar z Bartoszem Gałkiem',
+		venue: 'Patoarchitekci',
+		href: 'https://www.youtube.com/watch?v=RpQX6i3q2KQ',
+		note: 'O tym, co naprawdę pokazuje tech radar i dlaczego sama lista technologii nie wystarcza.',
+	},
+	{
+		year: '2024',
+		title: 'Prompt injection – czy wiesz jak wyexploitować LLMy?',
+		venue: 'Cloudyna MeetUp',
+		href: 'https://pl.linkedin.com/posts/cloudyna_cloudyna-ai-cloud-activity-7173000673666535426-_Gv2',
+		note: 'Wystąpienie o prompt injection, związanych z nim zagrożeniach i praktycznym zadaniu dla uczestników.',
+	},
+	{
+		year: '2024',
+		title: 'Gradle at Scale with GitHub and GitHub Actions at Allegro',
+		venue: 'Develocity',
+		href: 'https://www.youtube.com/watch?v=gV94I28FPos',
+		note: 'Spotkanie online o wspólnej konfiguracji Gradle, GitHub Actions, zarządzaniu zależnościami i migracjach wielu repozytoriów.',
+	},
+	{
+		year: '2016',
+		title: 'Managing Frontend in the Microservices Architecture',
+		venue: 'Allegro Tech Talks Poznań #1',
+		href: 'https://www.youtube.com/watch?v=K7q9tfIVI2o',
+		note: 'Wystąpienie o budowaniu spójnych doświadczeń frontendowych z wielu niezależnie rozwijanych mikroserwisów.',
+	},
+];
+
+const selectedInterviews = [
+	{
+		title: 'Dobre duchy Allegro: odcinek engineering',
+		image: '/images/dobre-duchy-allegro-engineering.webp',
+		alt: 'Miniatura odcinka Allegro Tech Podcast „Dobre duchy Allegro: odcinek engineering” z Bartoszem Gałkiem.',
+		href: 'https://podcast.allegro.tech/#dobre-duchy-allegro-odcinek-engineering',
+	},
+	{
+		title: 'Better Software Design #95 (część 1)',
+		image: '/images/better-software-design-95.webp',
+		alt: 'Miniatura odcinka Better Software Design #95 o architekturze microfrontendów i mikroserwisach Allegro.',
+		href: 'https://www.youtube.com/watch?v=MnSSO2An4Ps',
+	},
+	{
+		title: 'Better Software Design #97 (część 2)',
+		image: '/images/better-software-design-97.webp',
+		alt: 'Miniatura odcinka Better Software Design #97 o architekturze microfrontendów i mikroserwisach Allegro.',
+		href: 'https://www.youtube.com/watch?v=aIpU20JICeo',
+	},
+	{
+		title: 'Patoarchitekci: Allegro Tech Radar',
+		image: '/images/patoarchitekci-allegro-tech-radar.webp',
+		alt: 'Miniatura rozmowy Patoarchitektów o Allegro Tech Radar z Bartoszem Gałkiem.',
+		href: 'https://www.youtube.com/watch?v=RpQX6i3q2KQ',
+	},
+];
+
+const communityLinks = [
+	{
+		title: 'CONFidence',
+		role: 'Członek rady programowej',
+		href: 'https://confidence-conference.org',
+	},
+	{
+		title: 'AGH Tech Week',
+		role: 'Członek rady programowej',
+		href: 'https://techweek.informatyka.agh.edu.pl',
+	},
+	{
+		title: 'W3C WebView Community Group',
+		role: 'Członek grupy',
+		href: 'https://www.w3.org/community/webview',
+	},
+	{
+		title: 'Cyber LEGION',
+		role: 'Uczestnik programu',
+		href: 'https://cyberlegion.wp.mil.pl/',
+	},
+	{
+		title: 'DEFCON Warsaw',
+		role: 'Współorganizator DC4822',
+		href: 'https://dc4822.org',
+	},
+	{
+		title: 'Physical Security Village',
+		role: 'Gospodarz na konferencjach CONFidence i OhMyHack',
+		href: null,
+	},
+	{
+		title: 'Allegro Tech Blog',
+		role: 'Autor i były redaktor',
+		href: 'https://blog.allegro.tech/authors/bartosz.galek',
+	},
+	{
+		title: 'Allegro Tech Podcast',
+		role: 'Prowadzący i twórca strony',
+		href: 'https://podcast.allegro.tech',
+	},
+	{
+		title: 'ananasy.it',
+		role: 'Współtwórca',
+		href: 'https://ananasy.it',
+	},
+];
+
+const heroCredentials = [
+	{ org: 'Netflix', role: 'Distributed System Engineer' },
+	{ org: 'Allegro', role: 'Principal Engineer' },
+	{
+		org: 'DEFCON Warsaw',
+		role: 'Współorganizator',
+		links: [{ label: 'DC4822', href: 'https://dc4822.org' }],
+	},
+	{
+		org: 'Physical Security Village',
+		role: '',
+		links: [
+			{ label: 'CONFidence', href: 'https://confidence.org.pl' },
+			{ label: 'OhMyHack', href: 'https://omhconf.pl' },
+		],
+	},
+];
+---
+
+<Layout
+	lang="pl"
+	title="Bartosz Gałek - Architektura systemów, bezpieczeństwo i szkolenia"
+	description="Konsultacje inżynierskie i szkolenia z bezpieczeństwa dla firm. Systemy rozproszone, architektura oprogramowania, platform engineering i bezpieczeństwo aplikacji."
+>
+	<header class="sticky top-0 z-40 bg-canvas/90 backdrop-blur-md">
+		<div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-6 py-4">
+			<a
+				href="#top"
+				class="inline-flex min-h-9 items-center text-base font-semibold tracking-tight text-ink transition-colors hover:text-accent"
+			>
+				Bartosz Gałek
+			</a>
+
+			<nav aria-label="Nawigacja główna" class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-ink-muted">
+				<a href="#konsultacje" class:list={['inline-flex min-h-9 items-center', textLinkClasses]}>
+					Konsultacje
+				</a>
+				<a href="#wystapienia" class:list={['inline-flex min-h-9 items-center', textLinkClasses]}>
+					Wystąpienia
+				</a>
+				<a href="#doswiadczenie" class:list={['inline-flex min-h-9 items-center', textLinkClasses]}>
+					Doświadczenie
+				</a>
+				<a
+					href={bookingUrl}
+					class="inline-flex min-h-9 items-center rounded-lg bg-accent px-4 py-1.5 font-semibold text-accent-ink transition-colors hover:bg-accent-hover"
+				>
+					Umów spotkanie
+				</a>
+			</nav>
+		</div>
+	</header>
+
+	<main>
+		<section id="top" class="mx-auto max-w-5xl px-6 pt-14 pb-16 sm:pt-20 sm:pb-24">
+			<div class="grid items-center gap-12 lg:grid-cols-[1.32fr_0.68fr] lg:gap-16">
+				<div>
+					<h1
+						id="main-content"
+						tabindex="-1"
+						class="max-w-[20ch] text-[clamp(2.25rem,1.45rem+2.7vw,3.4rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-ink"
+					>
+						Lubię rozwiązywać trudne problemy techniczne.
+					</h1>
+
+					<p class="mt-6 max-w-[54ch] text-base leading-relaxed text-ink-muted sm:text-lg">
+						Nazywam się Bartosz Gałek. Jeśli coś nie działa tak, jak powinno w architekturze, narzędziach deweloperskich czy bezpieczeństwie - chętnie pomogę znaleźć rozwiązanie.
+					</p>
+
+					<div class="mt-8 flex flex-wrap items-center gap-3.5">
+						<a
+							href="#konsultacje"
+							class="inline-flex min-h-11 items-center rounded-lg bg-surface-subtle px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-rule/60"
+						>
+							Zobacz, w czym pomagam
+						</a>
+					</div>
+
+				</div>
+
+				<div class="mx-auto w-full max-w-[320px] lg:max-w-none lg:justify-self-end">
+					<Picture
+						src={portrait}
+						alt="Bartosz Gałek w okularach i wzorzystej bluzie"
+						widths={[360, 640, 960]}
+						sizes="(max-width: 1024px) 320px, 360px"
+						formats={['avif', 'webp']}
+						loading="eager"
+						fetchpriority="high"
+						class="aspect-square w-full rounded-xl object-cover object-center shadow-sm"
+					/>
+				</div>
+			</div>
+
+			<dl class="mt-14 grid gap-6 rounded-xl bg-surface-subtle px-6 py-5 sm:grid-cols-2 sm:gap-8 sm:px-7 lg:grid-cols-4">
+				{heroCredentials.map((cred) => (
+					<div>
+						<dt class="text-sm font-semibold text-ink">{cred.org}</dt>
+						<dd class:list={['mt-1 text-sm text-ink-muted', { 'whitespace-pre-line': cred.org === 'Allegro' }]}>
+							{cred.role}{cred.links && cred.org === 'DEFCON Warsaw' ? ' ' : ''}
+							{cred.links?.map((link, index) => (
+								<span>
+									{index > 0 ? ' i ' : ''}
+									<a
+										href={link.href}
+										target="_blank"
+										rel="noopener noreferrer"
+										class={textLinkClasses}
+									>
+										{link.label}
+									</a>
+								</span>
+							))}
+						</dd>
+					</div>
+				))}
+			</dl>
+		</section>
+
+		<section id="konsultacje" class="bg-surface-subtle py-16 sm:py-24">
+			<div class="mx-auto max-w-5xl px-6">
+				<div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+					<div>
+						<h2 class="text-[clamp(1.75rem,1.35rem+1.2vw,2.25rem)] font-semibold leading-[1.15] tracking-[-0.025em] text-ink">
+							W czym mogę pomóc
+						</h2>
+						<p class="mt-3 max-w-[56ch] text-base leading-relaxed text-ink-muted">
+							Jestem otwarty na różne tematy - nie ma nudnych wyzwań.
+						</p>
+					</div>
+					<div class="shrink-0">
+						<a
+							href={bookingUrl}
+							class="inline-flex min-h-11 items-center rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-accent-ink transition-colors hover:bg-accent-hover"
+						>
+							Umów spotkanie
+						</a>
+					</div>
+				</div>
+
+				<div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+					{technologies.map((technology) => (
+						<article class="rounded-xl bg-surface p-5 shadow-xs">
+							<h4 class="text-base font-semibold tracking-tight text-ink">{technology.name}</h4>
+							<p class="mt-2 text-sm leading-relaxed text-ink-muted">{technology.detail}</p>
+						</article>
+					))}
+				</div>
+
+				<div class="mt-16">
+					<h3 class="text-base font-semibold text-ink">
+						Najczęstsze tematy rozmów
+					</h3>
+					<ul class="mt-7 grid gap-x-12 gap-y-8 md:grid-cols-2">
+						{callTopics.map((topic) => (
+							<li>
+								<h4 class="text-base font-semibold tracking-tight text-ink">{topic.title}</h4>
+								<p class="mt-1.5 text-sm leading-relaxed text-ink-muted">{topic.prompt}</p>
+							</li>
+						))}
+					</ul>
+				</div>
+			</div>
+		</section>
+
+		<section id="wystapienia" class="py-16 sm:py-24">
+			<div class="mx-auto max-w-5xl px-6">
+				<div class="max-w-2xl">
+					<h2 class="text-[clamp(1.75rem,1.35rem+1.2vw,2.25rem)] font-semibold leading-[1.15] tracking-[-0.025em] text-ink">
+						Wystąpienia
+					</h2>
+				</div>
+
+				<section aria-labelledby="speaking-invitation" class="mt-8">
+					<div class="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-start">
+						<div class="max-w-2xl">
+							<h3 id="speaking-invitation" class="text-xl font-semibold tracking-tight text-ink">
+								Zaproś mnie do podcastu lub na wydarzenie
+							</h3>
+							<p class="mt-3 text-base leading-relaxed text-ink-muted">
+								Najchętniej rozmawiam o tym, co sprawdziło się w praktyce - i o tym, co nie. Mogę opowiedzieć o architekturze, pracy zespołów deweloperskich, open source albo bezpieczeństwie aplikacji.
+							</p>
+						</div>
+						<a
+							href="https://www.linkedin.com/in/bartosz-galek"
+							target="_blank"
+							rel="noopener noreferrer"
+							class="inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-accent-ink transition-colors hover:bg-accent-hover lg:mt-1"
+						>
+							Napisz do mnie na LinkedIn
+						</a>
+					</div>
+					<h4 class="mt-7 text-base font-semibold text-ink">Wybrane rozmowy</h4>
+					<div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+						{selectedInterviews.map((interview) => (
+							<a
+								href={interview.href}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="group block overflow-hidden rounded-xl border border-rule bg-white transition-colors hover:border-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+							>
+								<article>
+									<img
+										src={interview.image}
+										alt={interview.alt}
+										width="1280"
+										height="720"
+										loading="lazy"
+										decoding="async"
+										class="aspect-video w-full object-cover"
+									/>
+									<div class="p-3">
+										<h5 class="text-sm font-semibold leading-snug text-ink transition-colors group-hover:text-accent">{interview.title}</h5>
+									</div>
+								</article>
+							</a>
+						))}
+					</div>
+				</section>
+
+				<div class="mt-14">
+					<h3 class="text-base font-semibold text-ink">Wybrane wystąpienia</h3>
+					<ul class="mt-5 space-y-3">
+						{selectedWork.map((entry) => (
+							<li>
+								<a
+									href={entry.href}
+									target="_blank"
+									rel="noopener noreferrer"
+									class="group grid gap-1.5 py-2 focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:grid-cols-[7rem_minmax(0,1fr)_minmax(0,14rem)] sm:items-baseline sm:gap-x-6"
+								>
+									<span class="text-sm tabular-nums text-ink-muted">{entry.year}</span>
+									<div class="min-w-0">
+										<span class:list={['break-words text-balance text-base font-semibold', textLinkClasses, 'group-hover:text-accent group-hover:decoration-accent']}>{entry.title}</span>
+										{entry.note && <p class="mt-1 max-w-[56ch] text-sm leading-relaxed text-ink-muted">{entry.note}</p>}
+									</div>
+									<span class="min-w-0 break-words text-sm text-ink-muted sm:text-right">{entry.venue}</span>
+								</a>
+							</li>
+						))}
+					</ul>
+				</div>
+
+				<div class="mt-16">
+					<h3 class="text-base font-semibold text-ink">Działalność społecznościowa</h3>
+					<p class="mt-2 text-sm leading-relaxed text-ink-muted">
+						Poza pracą współorganizuję wydarzenia i dokładam swoją cegiełkę do kilku projektów.
+					</p>
+
+					<ul class="mt-6 space-y-2.5">
+						{communityLinks.map((item) => (
+							<li>
+								{item.href ? (
+									<a
+										href={item.href}
+										target="_blank"
+										rel="noopener noreferrer"
+										class="group flex flex-col gap-1 rounded-xl bg-surface-subtle px-5 py-3.5 shadow-xs transition-colors hover:bg-rule/40 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
+									>
+										<span class="inline-flex items-center gap-1.5 text-sm font-semibold text-ink transition-colors group-hover:text-accent sm:text-base">
+											<span>{item.title}</span>
+											<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" class="h-3.5 w-3.5 shrink-0 text-ink-muted/60 transition-colors group-hover:text-accent">
+												<path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+											</svg>
+										</span>
+										<span class="text-sm text-ink-muted sm:text-right">{item.role}</span>
+									</a>
+								) : (
+									<div class="flex flex-col gap-1 rounded-xl bg-surface-subtle px-5 py-3.5 shadow-xs sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+										<span class="text-sm font-semibold text-ink sm:text-base">{item.title}</span>
+										<span class="text-sm text-ink-muted sm:text-right">{item.role}</span>
+									</div>
+								)}
+							</li>
+						))}
+					</ul>
+				</div>
+			</div>
+		</section>
+
+		<section id="doswiadczenie" class="bg-surface-subtle py-16 sm:py-24">
+			<div class="mx-auto max-w-5xl px-6">
+				<div class="grid gap-12 lg:grid-cols-[0.78fr_1.22fr] lg:gap-16">
+					<div class="lg:sticky lg:top-24 lg:self-start">
+						<h2 class="text-[clamp(1.75rem,1.35rem+1.2vw,2.25rem)] font-semibold leading-[1.15] tracking-[-0.025em] text-ink">
+							Od narzędzi deweloperskich po platformy na dużą skalę.
+						</h2>
+						<p class="mt-5 text-base leading-relaxed text-ink-muted">
+							Najbardziej cenię rozwiązania, które ułatwiają zespołom codzienną pracę, zamiast dokładać im kolejny system do utrzymania.
+						</p>
+					</div>
+
+					<dl class="space-y-8">
+						{achievements.map((item) => (
+							<div>
+								<dt class="flex flex-col items-start gap-y-1">
+									<span class="text-base font-semibold text-ink">{item.label}</span>
+									{item.meta && <span class="text-sm font-medium text-accent" data-tenure-start={item.tenureStart} data-tenure-end={item.tenureEnd} data-tenure-suffix={item.tenureSuffix}>{item.meta}</span>}
+								</dt>
+								<dd class="mt-2 max-w-[58ch] text-sm leading-relaxed text-ink-muted">
+									{typeof item.text === 'string'
+										? item.text
+										: item.text.map((part) =>
+											typeof part === 'string' ? part : (
+												<a href={part.href} target="_blank" rel="noopener noreferrer" class={textLinkClasses}>
+													{part.label}
+												</a>
+											),
+										)}
+								</dd>
+							</div>
+						))}
+					</dl>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<script>
+		const parseDate = (value: string) => {
+			const [year, month, day] = value.split('-').map(Number);
+			return { year, month, day };
+		};
+
+		const formatYears = (years: number) => {
+			const lastDigit = years % 10;
+			const lastTwoDigits = years % 100;
+			if (years === 1) return '1 rok';
+			if (lastDigit >= 2 && lastDigit <= 4 && (lastTwoDigits < 12 || lastTwoDigits > 14)) return `${years} lata`;
+			return `${years} lat`;
+		};
+
+		const today = new Date();
+		const currentDate = { year: today.getFullYear(), month: today.getMonth() + 1, day: today.getDate() };
+
+		document.querySelectorAll<HTMLElement>('[data-tenure-start][data-tenure-end]').forEach((element) => {
+			const startValue = element.dataset.tenureStart;
+			const endValue = element.dataset.tenureEnd;
+			if (!startValue || !endValue) return;
+
+			const start = parseDate(startValue);
+			const end = endValue === 'today' ? currentDate : parseDate(endValue);
+			const years = Math.max(0, end.year - start.year - (end.month < start.month || (end.month === start.month && end.day < start.day) ? 1 : 0));
+			element.textContent = `${formatYears(years)}${element.dataset.tenureSuffix ?? ''}`;
+		});
+	</script>
+
+	<footer>
+		<div class="mx-auto flex max-w-5xl flex-col gap-4 px-6 py-10 text-sm text-ink-muted sm:flex-row sm:items-center sm:justify-between">
+			<p>Bartosz Gałek, Warszawa</p>
+			<div class="flex flex-wrap items-center gap-6">
+				<a href="https://www.linkedin.com/in/bartosz-galek" target="_blank" rel="noopener noreferrer" class:list={['py-1', textLinkClasses]}>
+					LinkedIn
+				</a>
+				<a href="https://github.com/bgalek" target="_blank" rel="noopener noreferrer" class:list={['py-1', textLinkClasses]}>
+					GitHub
+				</a>
+			</div>
+		</div>
+	</footer>
+</Layout>
